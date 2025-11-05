@@ -81,7 +81,7 @@ export default function ChatInput({
             value={inputText}
             onChange={handleTextareaChange}
             onKeyPress={handleKeyPress}
-            placeholder="Tell me about your dream destination... (Press Enter to send, Shift+Enter for new line)"
+            placeholder="Describe the itinerary you want to create... (e.g., '7-day honeymoon in Bali for the Johnsons, $8000 budget') - Press Enter to send"
             className="w-full p-3 border border-primary-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             rows={1}
             style={{ minHeight: '44px', maxHeight: '120px' }}

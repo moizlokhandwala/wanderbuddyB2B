@@ -4,9 +4,23 @@ class CartService {
   private cart: Cart | null = null
   private readonly TAX_RATE = 0.08 // 8% tax rate
   private readonly STORAGE_KEY = 'wanderbuddy_cart'
+  private isInitialized = false
 
   constructor() {
-    this.loadCartFromStorage()
+    // Don't initialize immediately - wait for browser environment
+  }
+
+  // Check if we're in browser environment
+  private isBrowser(): boolean {
+    return typeof window !== 'undefined' && typeof localStorage !== 'undefined'
+  }
+
+  // Initialize cart (lazy initialization)
+  private initialize(): void {
+    if (!this.isInitialized && this.isBrowser()) {
+      this.loadCartFromStorage()
+      this.isInitialized = true
+    }
   }
 
   // Initialize empty cart
@@ -31,6 +45,11 @@ class CartService {
   // Load cart from localStorage
   private loadCartFromStorage(): void {
     try {
+      if (!this.isBrowser()) {
+        this.cart = this.createEmptyCart()
+        return
+      }
+
       const stored = localStorage.getItem(this.STORAGE_KEY)
       if (stored) {
         const parsedCart = JSON.parse(stored)
@@ -58,7 +77,7 @@ class CartService {
   // Save cart to localStorage
   private saveCartToStorage(): void {
     try {
-      if (this.cart) {
+      if (this.cart && this.isBrowser()) {
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cart))
       }
     } catch (error) {
@@ -84,6 +103,7 @@ class CartService {
 
   // Get current cart
   getCart(): Cart {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart) {
       this.cart = this.createEmptyCart()
     }
@@ -92,6 +112,7 @@ class CartService {
 
   // Add item to cart
   addToCart(travelPlan: TravelPlan, quantity: number = 1, selectedServices: string[] = []): CartItem {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart) {
       this.cart = this.createEmptyCart()
     }
@@ -102,9 +123,8 @@ class CartService {
     if (existingItemIndex >= 0) {
       // Update existing item
       this.cart.items[existingItemIndex].quantity += quantity
-      this.cart.items[existingItemIndex].selectedServices = [
-        ...new Set([...this.cart.items[existingItemIndex].selectedServices, ...selectedServices])
-      ]
+      const combinedServices = [...this.cart.items[existingItemIndex].selectedServices, ...selectedServices]
+      this.cart.items[existingItemIndex].selectedServices = Array.from(new Set(combinedServices))
     } else {
       // Add new item
       const cartItem: CartItem = {
@@ -131,6 +151,7 @@ class CartService {
 
   // Remove item from cart
   removeFromCart(itemId: string): boolean {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart) return false
 
     const initialLength = this.cart.items.length
@@ -147,6 +168,7 @@ class CartService {
 
   // Update item quantity
   updateQuantity(itemId: string, quantity: number): boolean {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart || quantity < 0) return false
 
     const item = this.cart.items.find(item => item.id === itemId)
@@ -164,6 +186,7 @@ class CartService {
 
   // Update selected services for an item
   updateSelectedServices(itemId: string, selectedServices: string[]): boolean {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart) return false
 
     const item = this.cart.items.find(item => item.id === itemId)
@@ -176,32 +199,38 @@ class CartService {
 
   // Clear entire cart
   clearCart(): void {
+    this.initialize() // Ensure cart is initialized
     this.cart = this.createEmptyCart()
     this.saveCartToStorage()
   }
 
   // Get cart item count
   getItemCount(): number {
+    this.initialize() // Ensure cart is initialized
     return this.cart?.totalItems || 0
   }
 
   // Get cart total
   getCartTotal(): number {
+    this.initialize() // Ensure cart is initialized
     return this.cart?.total || 0
   }
 
   // Check if item is in cart
   isInCart(travelPlanId: string): boolean {
+    this.initialize() // Ensure cart is initialized
     return this.cart?.items.some(item => item.travelPlanId === travelPlanId) || false
   }
 
   // Get item from cart
   getCartItem(travelPlanId: string): CartItem | undefined {
+    this.initialize() // Ensure cart is initialized
     return this.cart?.items.find(item => item.travelPlanId === travelPlanId)
   }
 
   // Create order from current cart
   createOrder(shippingAddress: ShippingAddress, paymentMethod: PaymentMethod): Order {
+    this.initialize() // Ensure cart is initialized
     if (!this.cart || this.cart.items.length === 0) {
       throw new Error('Cannot create order with empty cart')
     }
@@ -226,6 +255,7 @@ class CartService {
 
   // Process checkout (mock implementation)
   async processCheckout(shippingAddress: ShippingAddress, paymentMethod: PaymentMethod): Promise<Order> {
+    this.initialize() // Ensure cart is initialized
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         try {

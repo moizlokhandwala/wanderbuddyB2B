@@ -5,8 +5,10 @@ import Search from 'lucide-react/dist/esm/icons/search'
 import Download from 'lucide-react/dist/esm/icons/download'
 import Menu from 'lucide-react/dist/esm/icons/menu'
 import ShoppingCart from 'lucide-react/dist/esm/icons/shopping-cart'
+import Bot from 'lucide-react/dist/esm/icons/bot'
 import { useState, useEffect } from 'react'
 import cartService from '../../services/cartService'
+import { useAgent } from '@/contexts/AgentContext'
 
 interface ChatHeaderProps {
   onBack: () => void
@@ -24,6 +26,8 @@ export default function ChatHeader({
   onCartClick,
 }: ChatHeaderProps) {
   const [cartItemCount, setCartItemCount] = useState(0)
+  const { user } = useAgent()
+  const agentProfile = user?.profile as any
 
   useEffect(() => {
     const updateCartCount = () => {
@@ -49,6 +53,7 @@ export default function ChatHeader({
       clearInterval(interval)
     }
   }, [])
+
   return (
     <div className="flex items-center justify-between p-4 bg-white shadow-sm border-b border-primary-200">
       <div className="flex items-center space-x-4">
@@ -58,9 +63,16 @@ export default function ChatHeader({
         >
           <ArrowLeft className="h-5 w-5 text-adventure-600" />
         </button>
-        <div>
-          <h1 className="text-xl font-bold text-adventure-800">WanderBuddy Chat</h1>
-          <p className="text-sm text-adventure-600">Plan your perfect trip</p>
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+            <Bot className="h-6 w-6 text-primary-600" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-adventure-800">AI Itinerary Generator</h1>
+            <p className="text-sm text-adventure-600">
+              {agentProfile ? `Creating for ${agentProfile.agencyName}` : 'Plan your perfect trip'}
+            </p>
+          </div>
         </div>
       </div>
       

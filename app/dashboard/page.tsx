@@ -46,6 +46,23 @@ export default function AgentDashboard() {
 
   const agentProfile = user.profile as any; // AgentProfile type
 
+  // Navigation handlers
+  const handleNewItinerary = () => {
+    router.push('/dashboard/chat');
+  };
+
+  const handleAddClient = () => {
+    router.push('/dashboard/customers');
+  };
+
+  const handleAddVendor = () => {
+    router.push('/dashboard/vendors');
+  };
+
+  const handleAIChat = () => {
+    router.push('/dashboard/chat');
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -166,22 +183,34 @@ export default function AgentDashboard() {
         >
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <button className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group">
+            <button 
+              onClick={handleNewItinerary}
+              className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group"
+            >
               <Plus className="h-8 w-8 text-gray-400 group-hover:text-primary-600 mb-2" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-primary-600">New Itinerary</span>
             </button>
             
-            <button className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group">
+            <button 
+              onClick={handleAddClient}
+              className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group"
+            >
               <Users className="h-8 w-8 text-gray-400 group-hover:text-primary-600 mb-2" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-primary-600">Add Client</span>
             </button>
             
-            <button className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group">
+            <button 
+              onClick={handleAddVendor}
+              className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group"
+            >
               <Building className="h-8 w-8 text-gray-400 group-hover:text-primary-600 mb-2" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-primary-600">Add Vendor</span>
             </button>
             
-            <button className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group">
+            <button 
+              onClick={handleAIChat}
+              className="flex flex-col items-center p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors group"
+            >
               <MessageCircle className="h-8 w-8 text-gray-400 group-hover:text-primary-600 mb-2" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-primary-600">AI Chat</span>
             </button>

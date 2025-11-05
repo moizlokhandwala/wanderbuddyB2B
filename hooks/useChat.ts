@@ -281,7 +281,15 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
 
   // Get contextual suggestions
   const getContextualSuggestions = useCallback((): string[] => {
-    if (messages.length === 0) return []
+    if (messages.length === 0) {
+      // Initial agent-focused suggestions
+      return [
+        'Plan a 7-day honeymoon in Santorini for $8000',
+        'Create a business trip to Tokyo for 3 days',
+        'Design a family vacation in Costa Rica for 10 days',
+        'Build a luxury wine tour in Tuscany'
+      ]
+    }
     
     const lastMessage = messages[messages.length - 1]
     if (lastMessage.sender === 'user') return []
@@ -289,24 +297,27 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
     // Generate suggestions based on last AI message
     if (lastMessage.text.toLowerCase().includes('itinerary')) {
       return [
-        'Modify the schedule',
-        'Add more activities',
-        'What about the budget?'
+        'Add another day to the trip',
+        'Change to mid-range hotels',
+        'Include more cultural activities',
+        'Adjust the budget'
       ]
     }
     
     if (lastMessage.text.toLowerCase().includes('destination')) {
       return [
-        'Tell me about local cuisine',
-        'What about transportation?',
-        'Any cultural tips?'
+        'Add local food experiences',
+        'Include airport transfers',
+        'What about travel insurance?',
+        'Show vendor recommendations'
       ]
     }
     
     return [
-      'Tell me more details',
-      'What are the alternatives?',
-      'Can you explain further?'
+      'Modify this itinerary',
+      'Create a similar trip',
+      'Export for client review',
+      'Add to my agency catalog'
     ]
   }, [messages])
 
