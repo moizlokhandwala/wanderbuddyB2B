@@ -9,6 +9,22 @@ export interface Message {
   reactions?: { [key: string]: string[] }
   isEdited?: boolean
   isDeleted?: boolean
+  hasItinerary?: boolean // Flag to indicate if this message contains an itinerary
+}
+
+export interface Customer {
+  id: number
+  name: string
+  email: string
+  phone?: string
+  location: string
+  preferences: string[]
+  totalSpent: string
+  trips?: number
+  rating?: number
+  lastTrip?: string
+  joined?: string
+  notes?: string
 }
 
 export interface Coordinates {

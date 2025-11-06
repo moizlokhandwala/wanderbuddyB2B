@@ -36,9 +36,10 @@ import { useChatContext } from '../contexts/ChatContext'
 
 interface ChatInterfaceProps {
   onBack: () => void
+  showItinerary?: boolean
 }
 
-export default function ChatInterface({ onBack }: ChatInterfaceProps) {
+export default function ChatInterface({ onBack, showItinerary = false }: ChatInterfaceProps) {
   // Use the chat context
   const {
     messages,
@@ -304,7 +305,7 @@ export default function ChatInterface({ onBack }: ChatInterfaceProps) {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gradient-to-br from-primary-50 to-adventure-50">
+    <div className="flex flex-col h-full bg-gradient-to-br from-primary-50 to-adventure-50">
       <ChatHeader 
         onBack={onBack}
         onSearchClick={() => setIsSearchOpen(true)}
@@ -325,21 +326,21 @@ export default function ChatInterface({ onBack }: ChatInterfaceProps) {
       />
 
       {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden min-h-0">
         {/* Chat Panel - Left */}
         <div 
           ref={leftPanelRef}
-          className={`flex flex-col bg-white ${
+          className={`flex flex-col bg-white h-full ${
             isMobilePanelOpen ? 'hidden' : 'flex'
           } lg:flex`}
           style={{
-            width: isDesktop ? `${panelWidth}%` : '100%',
+            width: isDesktop && showItinerary ? `${panelWidth}%` : '100%',
             flexShrink: 0
           }}
-          onMouseEnter={() => console.log('📱 Left panel style:', { isDesktop, panelWidth, calculatedWidth: isDesktop ? `${panelWidth}%` : '100%' })}
+          onMouseEnter={() => console.log('📱 Left panel style:', { isDesktop, panelWidth, showItinerary, calculatedWidth: isDesktop && showItinerary ? `${panelWidth}%` : '100%' })}
         >
           {/* Messages */}
-          <div className="flex-1 overflow-hidden">
+          <div className="flex-1 overflow-hidden min-h-0">
             <MessageList
               filteredMessages={searchQuery ? filteredMessages : messages || []}
               editingMessageId={editingMessageId}
@@ -352,21 +353,23 @@ export default function ChatInterface({ onBack }: ChatInterfaceProps) {
           </div>
 
           {/* Input Area */}
-          <ChatInput
-            inputText={inputText}
-            setInputText={setInputText}
-            handleSendMessage={handleSendMessage}
-            isSending={isSending}
-            isRecording={isRecording}
-            startRecording={startRecording}
-            stopRecording={stopRecording}
-            recognition={recognition}
-            getContextualSuggestions={getContextualSuggestions}
-          />
+          <div className="flex-shrink-0 border-t border-gray-200">
+            <ChatInput
+              inputText={inputText}
+              setInputText={setInputText}
+              handleSendMessage={handleSendMessage}
+              isSending={isSending}
+              isRecording={isRecording}
+              startRecording={startRecording}
+              stopRecording={stopRecording}
+              recognition={recognition}
+              getContextualSuggestions={getContextualSuggestions}
+            />
+          </div>
         </div>
 
         {/* Resize Handle */}
-        {isDesktop && (
+        {isDesktop && showItinerary && (
           <div
             ref={resizeRef}
             className="w-1 bg-primary-200 hover:bg-primary-300 cursor-col-resize transition-colors"
@@ -375,36 +378,38 @@ export default function ChatInterface({ onBack }: ChatInterfaceProps) {
         )}
 
         {/* Itinerary Panel - Right */}
-        <div 
-          ref={rightPanelRef}
-          className={`bg-primary-50 overflow-y-auto ${
-            isMobilePanelOpen ? 'flex' : 'hidden lg:flex'
-          }`}
-          style={{
-            width: isDesktop ? `${100 - panelWidth}%` : '100%',
-            flexShrink: 0
-          }}
-          onMouseEnter={() => console.log('📊 Right panel style:', { isDesktop, panelWidth, calculatedWidth: isDesktop ? `${100 - panelWidth}%` : '100%' })}
-        >
-          <ItineraryPanel
-            dayItineraries={dayItineraries}
-            currentTravelPlan={currentTravelPlan}
-            isClient={isClient}
-            sensors={sensors}
-            onToggleDayCollapse={toggleDayCollapse}
-            onDragEnd={handleDragEnd}
-            isMapModalOpen={isMapModalOpen}
-            selectedDayForMap={selectedDayForMap}
-            onMapModalClose={() => {
-              setIsMapModalOpen(false)
-              setSelectedDayForMap(null)
+        {showItinerary && (
+          <div 
+            ref={rightPanelRef}
+            className={`bg-primary-50 overflow-y-auto h-full ${
+              isMobilePanelOpen ? 'flex' : 'hidden lg:flex'
+            }`}
+            style={{
+              width: isDesktop ? `${100 - panelWidth}%` : '100%',
+              flexShrink: 0
             }}
-            onMapModalOpen={(dayItinerary) => {
-              setSelectedDayForMap(dayItinerary)
-              setIsMapModalOpen(true)
-            }}
-          />
-        </div>
+            onMouseEnter={() => console.log('📊 Right panel style:', { isDesktop, panelWidth, calculatedWidth: isDesktop ? `${100 - panelWidth}%` : '100%' })}
+          >
+            <ItineraryPanel
+              dayItineraries={dayItineraries}
+              currentTravelPlan={currentTravelPlan}
+              isClient={isClient}
+              sensors={sensors}
+              onToggleDayCollapse={toggleDayCollapse}
+              onDragEnd={handleDragEnd}
+              isMapModalOpen={isMapModalOpen}
+              selectedDayForMap={selectedDayForMap}
+              onMapModalClose={() => {
+                setIsMapModalOpen(false)
+                setSelectedDayForMap(null)
+              }}
+              onMapModalOpen={(dayItinerary) => {
+                setSelectedDayForMap(dayItinerary)
+                setIsMapModalOpen(true)
+              }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Cart Panel */}

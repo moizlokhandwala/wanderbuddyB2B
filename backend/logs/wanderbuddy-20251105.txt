@@ -1,0 +1,949 @@
+2025-11-05 13:52:13.884 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:52:14.023 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:53:15.564 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:57:27.626 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:57:27.822 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:59:00.453 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:59:00.604 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:59:18.636 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:59:18.812 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 13:59:35.329 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:01:35.606 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:01:35.900 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:01:36.282 +04:00 [INF] Executed DbCommand (339ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE DATABASE [wanderbuddy];
+2025-11-05 14:01:36.411 +04:00 [INF] Executed DbCommand (123ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+IF SERVERPROPERTY('EngineEdition') <> 5
+BEGIN
+    ALTER DATABASE [wanderbuddy] SET READ_COMMITTED_SNAPSHOT ON;
+END;
+2025-11-05 14:01:36.425 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:01:36.477 +04:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [__EFMigrationsHistory] (
+    [MigrationId] nvarchar(150) NOT NULL,
+    [ProductVersion] nvarchar(32) NOT NULL,
+    CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+);
+2025-11-05 14:01:36.482 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:01:36.494 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:01:36.512 +04:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:01:36.523 +04:00 [INF] Applying migration '20251105095919_InitialCreate'.
+2025-11-05 14:01:36.587 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Agents] (
+    [Id] int NOT NULL IDENTITY,
+    [AgentName] nvarchar(100) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [PasswordHash] nvarchar(max) NOT NULL,
+    [Phone] nvarchar(50) NULL,
+    [CompanyName] nvarchar(200) NULL,
+    [Location] nvarchar(100) NULL,
+    [Bio] nvarchar(max) NULL,
+    [ProfileImageUrl] nvarchar(500) NULL,
+    [IsActive] bit NOT NULL,
+    [IsEmailVerified] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    [LastLoginAt] datetime2 NULL,
+    CONSTRAINT [PK_Agents] PRIMARY KEY ([Id])
+);
+2025-11-05 14:01:36.596 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Vendors] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(200) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [Phone] nvarchar(20) NULL,
+    [Location] nvarchar(100) NOT NULL,
+    [Type] int NOT NULL,
+    [Rating] float NOT NULL,
+    [CommissionRate] decimal(5,4) NOT NULL,
+    [IsActive] bit NOT NULL,
+    [JoinedDate] datetime2 NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Website] nvarchar(max) NULL,
+    CONSTRAINT [PK_Vendors] PRIMARY KEY ([Id])
+);
+2025-11-05 14:01:36.611 +04:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Customers] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [Phone] nvarchar(20) NULL,
+    [Location] nvarchar(100) NOT NULL,
+    [Preferences] nvarchar(max) NOT NULL,
+    [TotalSpent] decimal(18,2) NOT NULL,
+    [TripCount] int NOT NULL,
+    [Rating] float NULL,
+    [LastTripDate] datetime2 NULL,
+    [JoinedDate] datetime2 NOT NULL,
+    [Notes] nvarchar(max) NULL,
+    [AgentId] int NOT NULL,
+    [Status] int NOT NULL,
+    CONSTRAINT [PK_Customers] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Customers_Agents_AgentId] FOREIGN KEY ([AgentId]) REFERENCES [Agents] ([Id]) ON DELETE NO ACTION
+);
+2025-11-05 14:01:36.620 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [VendorServices] (
+    [Id] int NOT NULL IDENTITY,
+    [ServiceName] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [BasePrice] decimal(18,2) NOT NULL,
+    [Category] int NOT NULL,
+    [IsAvailable] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [VendorId] int NOT NULL,
+    CONSTRAINT [PK_VendorServices] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_VendorServices_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:01:36.627 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [CustomerPreferences] (
+    [Id] int NOT NULL IDENTITY,
+    [PreferenceType] nvarchar(100) NOT NULL,
+    [PreferenceValue] nvarchar(200) NOT NULL,
+    [IsActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [CustomerId] int NOT NULL,
+    CONSTRAINT [PK_CustomerPreferences] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_CustomerPreferences_Customers_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Customers] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:01:36.637 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Trips] (
+    [Id] int NOT NULL IDENTITY,
+    [Title] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Destination] nvarchar(100) NOT NULL,
+    [StartDate] datetime2 NOT NULL,
+    [EndDate] datetime2 NOT NULL,
+    [TotalValue] decimal(18,2) NOT NULL,
+    [AmountPaid] decimal(18,2) NOT NULL,
+    [Status] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [AgentId] int NOT NULL,
+    [CustomerId] int NOT NULL,
+    [VendorId] int NULL,
+    CONSTRAINT [PK_Trips] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Trips_Agents_AgentId] FOREIGN KEY ([AgentId]) REFERENCES [Agents] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Trips_Customers_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Customers] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Trips_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE SET NULL
+);
+2025-11-05 14:01:36.647 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Itineraries] (
+    [Id] int NOT NULL IDENTITY,
+    [Title] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Date] datetime2 NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NULL,
+    [Location] nvarchar(200) NOT NULL,
+    [Latitude] decimal(10,8) NULL,
+    [Longitude] decimal(11,8) NULL,
+    [Cost] decimal(18,2) NOT NULL,
+    [Type] int NOT NULL,
+    [DayNumber] int NOT NULL,
+    [OrderInDay] int NOT NULL,
+    [IsConfirmed] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [TripId] int NOT NULL,
+    [VendorId] int NULL,
+    CONSTRAINT [PK_Itineraries] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Itineraries_Trips_TripId] FOREIGN KEY ([TripId]) REFERENCES [Trips] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Itineraries_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE SET NULL
+);
+2025-11-05 14:01:36.653 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TripPreferences] (
+    [Id] int NOT NULL IDENTITY,
+    [PreferenceType] nvarchar(100) NOT NULL,
+    [PreferenceValue] nvarchar(200) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [TripId] int NOT NULL,
+    CONSTRAINT [PK_TripPreferences] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_TripPreferences_Trips_TripId] FOREIGN KEY ([TripId]) REFERENCES [Trips] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:01:36.738 +04:00 [ERR] Failed executing DbCommand (82ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'AgentId', N'Email', N'JoinedDate', N'LastTripDate', N'Location', N'Name', N'Notes', N'Phone', N'Preferences', N'Rating', N'Status', N'TotalSpent', N'TripCount') AND [object_id] = OBJECT_ID(N'[Customers]'))
+    SET IDENTITY_INSERT [Customers] ON;
+INSERT INTO [Customers] ([Id], [AgentId], [Email], [JoinedDate], [LastTripDate], [Location], [Name], [Notes], [Phone], [Preferences], [Rating], [Status], [TotalSpent], [TripCount])
+VALUES (1, 0, N'john.smith@email.com', '2024-11-05T09:59:18.7987364Z', '2025-10-06T09:59:18.7987335Z', N'New York, NY', N'John Smith', NULL, N'+1-555-0123', N'["Luxury","Adventure","Cultural"]', 4.7999999999999998E0, 3, 15000.0, 3),
+(2, 0, N'sarah.johnson@email.com', '2025-04-19T09:59:18.7987378Z', '2025-09-06T09:59:18.7987376Z', N'Los Angeles, CA', N'Sarah Johnson', NULL, N'+1-555-0124', N'["Beach","Relaxation","Spa"]', 4.5E0, 1, 8500.0, 2);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'AgentId', N'Email', N'JoinedDate', N'LastTripDate', N'Location', N'Name', N'Notes', N'Phone', N'Preferences', N'Rating', N'Status', N'TotalSpent', N'TripCount') AND [object_id] = OBJECT_ID(N'[Customers]'))
+    SET IDENTITY_INSERT [Customers] OFF;
+2025-11-05 14:03:06.924 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:03:07.278 +04:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:03:07.297 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:03:07.301 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:03:07.303 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:03:07.320 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:03:07.332 +04:00 [INF] Applying migration '20251105095919_InitialCreate'.
+2025-11-05 14:03:07.407 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Agents] (
+    [Id] int NOT NULL IDENTITY,
+    [AgentName] nvarchar(100) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [PasswordHash] nvarchar(max) NOT NULL,
+    [Phone] nvarchar(50) NULL,
+    [CompanyName] nvarchar(200) NULL,
+    [Location] nvarchar(100) NULL,
+    [Bio] nvarchar(max) NULL,
+    [ProfileImageUrl] nvarchar(500) NULL,
+    [IsActive] bit NOT NULL,
+    [IsEmailVerified] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    [LastLoginAt] datetime2 NULL,
+    CONSTRAINT [PK_Agents] PRIMARY KEY ([Id])
+);
+2025-11-05 14:03:07.415 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Vendors] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(200) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [Phone] nvarchar(20) NULL,
+    [Location] nvarchar(100) NOT NULL,
+    [Type] int NOT NULL,
+    [Rating] float NOT NULL,
+    [CommissionRate] decimal(5,4) NOT NULL,
+    [IsActive] bit NOT NULL,
+    [JoinedDate] datetime2 NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Website] nvarchar(max) NULL,
+    CONSTRAINT [PK_Vendors] PRIMARY KEY ([Id])
+);
+2025-11-05 14:03:07.423 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Customers] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [Phone] nvarchar(20) NULL,
+    [Location] nvarchar(100) NOT NULL,
+    [Preferences] nvarchar(max) NOT NULL,
+    [TotalSpent] decimal(18,2) NOT NULL,
+    [TripCount] int NOT NULL,
+    [Rating] float NULL,
+    [LastTripDate] datetime2 NULL,
+    [JoinedDate] datetime2 NOT NULL,
+    [Notes] nvarchar(max) NULL,
+    [AgentId] int NOT NULL,
+    [Status] int NOT NULL,
+    CONSTRAINT [PK_Customers] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Customers_Agents_AgentId] FOREIGN KEY ([AgentId]) REFERENCES [Agents] ([Id]) ON DELETE NO ACTION
+);
+2025-11-05 14:03:07.430 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [VendorServices] (
+    [Id] int NOT NULL IDENTITY,
+    [ServiceName] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [BasePrice] decimal(18,2) NOT NULL,
+    [Category] int NOT NULL,
+    [IsAvailable] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [VendorId] int NOT NULL,
+    CONSTRAINT [PK_VendorServices] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_VendorServices_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:03:07.435 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [CustomerPreferences] (
+    [Id] int NOT NULL IDENTITY,
+    [PreferenceType] nvarchar(100) NOT NULL,
+    [PreferenceValue] nvarchar(200) NOT NULL,
+    [IsActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [CustomerId] int NOT NULL,
+    CONSTRAINT [PK_CustomerPreferences] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_CustomerPreferences_Customers_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Customers] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:03:07.440 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Trips] (
+    [Id] int NOT NULL IDENTITY,
+    [Title] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Destination] nvarchar(100) NOT NULL,
+    [StartDate] datetime2 NOT NULL,
+    [EndDate] datetime2 NOT NULL,
+    [TotalValue] decimal(18,2) NOT NULL,
+    [AmountPaid] decimal(18,2) NOT NULL,
+    [Status] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [AgentId] int NOT NULL,
+    [CustomerId] int NOT NULL,
+    [VendorId] int NULL,
+    CONSTRAINT [PK_Trips] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Trips_Agents_AgentId] FOREIGN KEY ([AgentId]) REFERENCES [Agents] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Trips_Customers_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Customers] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Trips_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE SET NULL
+);
+2025-11-05 14:03:07.449 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Itineraries] (
+    [Id] int NOT NULL IDENTITY,
+    [Title] nvarchar(200) NOT NULL,
+    [Description] nvarchar(max) NULL,
+    [Date] datetime2 NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NULL,
+    [Location] nvarchar(200) NOT NULL,
+    [Latitude] decimal(10,8) NULL,
+    [Longitude] decimal(11,8) NULL,
+    [Cost] decimal(18,2) NOT NULL,
+    [Type] int NOT NULL,
+    [DayNumber] int NOT NULL,
+    [OrderInDay] int NOT NULL,
+    [IsConfirmed] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [TripId] int NOT NULL,
+    [VendorId] int NULL,
+    CONSTRAINT [PK_Itineraries] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Itineraries_Trips_TripId] FOREIGN KEY ([TripId]) REFERENCES [Trips] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Itineraries_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE SET NULL
+);
+2025-11-05 14:03:07.457 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TripPreferences] (
+    [Id] int NOT NULL IDENTITY,
+    [PreferenceType] nvarchar(100) NOT NULL,
+    [PreferenceValue] nvarchar(200) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [TripId] int NOT NULL,
+    CONSTRAINT [PK_TripPreferences] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_TripPreferences_Trips_TripId] FOREIGN KEY ([TripId]) REFERENCES [Trips] ([Id]) ON DELETE CASCADE
+);
+2025-11-05 14:03:07.492 +04:00 [INF] Executed DbCommand (33ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CommissionRate', N'Description', N'Email', N'IsActive', N'JoinedDate', N'Location', N'Name', N'Phone', N'Rating', N'Type', N'Website') AND [object_id] = OBJECT_ID(N'[Vendors]'))
+    SET IDENTITY_INSERT [Vendors] ON;
+INSERT INTO [Vendors] ([Id], [CommissionRate], [Description], [Email], [IsActive], [JoinedDate], [Location], [Name], [Phone], [Rating], [Type], [Website])
+VALUES (1, 0.15, N'Luxury beachfront resort with world-class amenities', N'reservations@grandhotel.com', CAST(1 AS bit), '2024-06-23T09:59:18.7987565Z', N'Miami, FL', N'Grand Hotel Resort', N'+1-555-5000', 4.7000000000000002E0, 1, NULL),
+(2, 0.2, N'Premium adventure and outdoor activity experiences', N'info@adventuretours.com', CAST(1 AS bit), '2025-01-09T09:59:18.7987576Z', N'Denver, CO', N'Adventure Tours Inc', N'+1-555-6000', 4.9000000000000004E0, 3, NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CommissionRate', N'Description', N'Email', N'IsActive', N'JoinedDate', N'Location', N'Name', N'Phone', N'Rating', N'Type', N'Website') AND [object_id] = OBJECT_ID(N'[Vendors]'))
+    SET IDENTITY_INSERT [Vendors] OFF;
+2025-11-05 14:03:07.501 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Agents_Email] ON [Agents] ([Email]);
+2025-11-05 14:03:07.505 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_CustomerPreferences_CustomerId] ON [CustomerPreferences] ([CustomerId]);
+2025-11-05 14:03:07.509 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Customers_AgentId] ON [Customers] ([AgentId]);
+2025-11-05 14:03:07.513 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Customers_Email_AgentId] ON [Customers] ([Email], [AgentId]);
+2025-11-05 14:03:07.515 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Itineraries_TripId] ON [Itineraries] ([TripId]);
+2025-11-05 14:03:07.519 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Itineraries_VendorId] ON [Itineraries] ([VendorId]);
+2025-11-05 14:03:07.522 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TripPreferences_TripId] ON [TripPreferences] ([TripId]);
+2025-11-05 14:03:07.525 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Trips_AgentId] ON [Trips] ([AgentId]);
+2025-11-05 14:03:07.529 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Trips_CustomerId] ON [Trips] ([CustomerId]);
+2025-11-05 14:03:07.532 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Trips_VendorId] ON [Trips] ([VendorId]);
+2025-11-05 14:03:07.556 +04:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Vendors_Email] ON [Vendors] ([Email]);
+2025-11-05 14:03:07.559 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_VendorServices_VendorId] ON [VendorServices] ([VendorId]);
+2025-11-05 14:03:07.564 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251105095919_InitialCreate', N'8.0.0');
+2025-11-05 14:34:43.655 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:34:43.953 +04:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:34:43.969 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:34:43.973 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:34:43.977 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:34:43.989 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:34:44.000 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 14:34:44.001 +04:00 [INF] Database migrations applied successfully
+2025-11-05 14:34:44.044 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 14:34:44.158 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 14:34:44.162 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 14:34:44.163 +04:00 [INF] Hosting environment: Production
+2025-11-05 14:34:44.164 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 14:34:55.211 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:34:55.235 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 14:34:55.324 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 404 0 null 113.7359ms
+2025-11-05 14:34:55.333 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/, Response status code: 404
+2025-11-05 14:35:02.155 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:35:02.162 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 6.7775ms
+2025-11-05 14:35:02.167 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:39:06.352 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:39:06.360 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 8.356ms
+2025-11-05 14:39:06.365 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:40:19.386 +04:00 [INF] Application is shutting down...
+2025-11-05 14:40:26.436 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:40:26.688 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:40:26.712 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:40:26.717 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:40:26.719 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:40:26.733 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:40:26.748 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 14:40:26.749 +04:00 [INF] Database migrations applied successfully
+2025-11-05 14:40:26.762 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 14:40:26.818 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 14:40:26.821 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 14:40:26.822 +04:00 [INF] Hosting environment: Production
+2025-11-05 14:40:26.823 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 14:40:45.649 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:40:45.685 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 14:40:45.712 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 66.6669ms
+2025-11-05 14:40:45.720 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:41:00.545 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:41:00.550 +04:00 [INF] Executing endpoint 'HTTP: GET /'
+2025-11-05 14:41:00.556 +04:00 [INF] Executed endpoint 'HTTP: GET /'
+2025-11-05 14:41:00.560 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null application/json; charset=utf-8 14.8441ms
+2025-11-05 14:41:00.593 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/favicon.ico - null null
+2025-11-05 14:41:00.604 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/favicon.ico - 404 0 null 10.9368ms
+2025-11-05 14:41:00.609 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/favicon.ico, Response status code: 404
+2025-11-05 14:41:08.486 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:41:08.490 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 3.4255ms
+2025-11-05 14:41:08.494 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:41:17.049 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:41:17.054 +04:00 [INF] Executing endpoint 'HTTP: GET /'
+2025-11-05 14:41:17.057 +04:00 [INF] Executed endpoint 'HTTP: GET /'
+2025-11-05 14:41:17.058 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null application/json; charset=utf-8 9.2695ms
+2025-11-05 14:41:46.332 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:41:46.334 +04:00 [INF] Executing endpoint 'HTTP: GET /'
+2025-11-05 14:41:46.335 +04:00 [INF] Executed endpoint 'HTTP: GET /'
+2025-11-05 14:41:46.336 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null application/json; charset=utf-8 4.6018ms
+2025-11-05 14:41:49.567 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:41:49.570 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 3.1111ms
+2025-11-05 14:41:49.575 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:42:20.417 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:42:20.420 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 3.1519ms
+2025-11-05 14:42:20.423 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:42:23.506 +04:00 [INF] Application is shutting down...
+2025-11-05 14:42:28.983 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:42:29.328 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:42:29.346 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:42:29.352 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:42:29.353 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:42:29.367 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:42:29.381 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 14:42:29.383 +04:00 [INF] Database migrations applied successfully
+2025-11-05 14:42:29.399 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 14:42:29.468 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 14:42:29.471 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 14:42:29.473 +04:00 [INF] Hosting environment: Production
+2025-11-05 14:42:29.474 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 14:42:33.531 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:42:33.554 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 14:42:33.573 +04:00 [INF] Executing endpoint 'HTTP: GET /'
+2025-11-05 14:42:33.580 +04:00 [INF] Executed endpoint 'HTTP: GET /'
+2025-11-05 14:42:33.583 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null application/json; charset=utf-8 52.7102ms
+2025-11-05 14:42:39.423 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:42:39.431 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 8.2146ms
+2025-11-05 14:42:39.439 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:42:42.656 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1 - null null
+2025-11-05 14:42:42.662 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1 - 404 0 null 5.6243ms
+2025-11-05 14:42:42.668 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/v1, Response status code: 404
+2025-11-05 14:42:55.168 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-11-05 14:42:55.173 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 404 0 null 4.597ms
+2025-11-05 14:42:55.179 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/v1/swagger.json, Response status code: 404
+2025-11-05 14:43:55.896 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-11-05 14:43:55.902 +04:00 [INF] Executing endpoint 'HTTP: GET /'
+2025-11-05 14:43:55.904 +04:00 [INF] Executed endpoint 'HTTP: GET /'
+2025-11-05 14:43:55.905 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null application/json; charset=utf-8 9.1317ms
+2025-11-05 14:43:59.794 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:43:59.800 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 5.4611ms
+2025-11-05 14:43:59.805 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-11-05 14:44:07.815 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/debug - null null
+2025-11-05 14:44:07.819 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/debug - 404 0 null 3.4329ms
+2025-11-05 14:44:07.821 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/debug, Response status code: 404
+2025-11-05 14:44:21.698 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api - null null
+2025-11-05 14:44:21.702 +04:00 [INF] Executing endpoint 'HTTP: GET /api'
+2025-11-05 14:44:21.707 +04:00 [INF] Executed endpoint 'HTTP: GET /api'
+2025-11-05 14:44:21.710 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api - 200 null application/json; charset=utf-8 12.4104ms
+2025-11-05 14:44:27.357 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/swagger - null null
+2025-11-05 14:44:27.360 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/swagger - 404 0 null 2.9668ms
+2025-11-05 14:44:27.363 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/api/swagger, Response status code: 404
+2025-11-05 14:44:32.128 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/health - null null
+2025-11-05 14:44:32.134 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/health - 404 0 null 5.682ms
+2025-11-05 14:44:32.140 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/api/health, Response status code: 404
+2025-11-05 14:45:28.362 +04:00 [INF] Application is shutting down...
+2025-11-05 14:45:34.383 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 14:45:34.747 +04:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:45:34.778 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:45:34.785 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 14:45:34.788 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 14:45:34.806 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 14:45:34.822 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 14:45:34.824 +04:00 [INF] Database migrations applied successfully
+2025-11-05 14:45:34.844 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 14:45:34.951 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 14:45:34.955 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 14:45:34.956 +04:00 [INF] Hosting environment: Production
+2025-11-05 14:45:34.959 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 14:45:39.906 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-11-05 14:45:39.942 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 301 0 null 36.6667ms
+2025-11-05 14:45:39.950 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-11-05 14:45:39.995 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 44.8414ms
+2025-11-05 14:45:40.005 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-standalone-preset.js - null null
+2025-11-05 14:45:40.005 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui.css - null null
+2025-11-05 14:45:40.005 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-bundle.js - null null
+2025-11-05 14:45:40.029 +04:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2025-11-05 14:45:40.029 +04:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2025-11-05 14:45:40.029 +04:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2025-11-05 14:45:40.036 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-standalone-preset.js - 200 312163 text/javascript 30.1854ms
+2025-11-05 14:45:40.037 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui.css - 200 144929 text/css 31.1555ms
+2025-11-05 14:45:40.039 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-bundle.js - 200 1061536 text/javascript 33.61ms
+2025-11-05 14:45:40.159 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-11-05 14:45:40.175 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/favicon-32x32.png - null null
+2025-11-05 14:45:40.180 +04:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2025-11-05 14:45:40.182 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/favicon-32x32.png - 200 628 image/png 7.1211ms
+2025-11-05 14:45:40.285 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 125.8696ms
+2025-11-05 14:55:16.049 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/register - null null
+2025-11-05 14:55:16.056 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 14:55:16.059 +04:00 [INF] CORS policy execution successful.
+2025-11-05 14:55:16.062 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/register - 204 null null 12.6629ms
+2025-11-05 14:55:16.067 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/register - application/json 182
+2025-11-05 14:55:16.072 +04:00 [INF] CORS policy execution successful.
+2025-11-05 14:55:16.088 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Register (WanderBuddy.Backend)'
+2025-11-05 14:55:16.108 +04:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Register(WanderBuddy.Backend.DTOs.AgentRegistrationDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 14:55:16.469 +04:00 [INF] Executed DbCommand (22ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Agents] AS [a]
+        WHERE [a].[Email] = @__ToLowerInvariant_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-05 14:55:16.730 +04:00 [INF] Executed DbCommand (13ms) [Parameters=[@p0='?' (Size = 100), @p1='?' (Size = 4000), @p2='?' (Size = 200), @p3='?' (DbType = DateTime2), @p4='?' (Size = 255), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTime2), @p8='?' (Size = 100), @p9='?' (Size = 4000), @p10='?' (Size = 50), @p11='?' (Size = 500), @p12='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Agents] ([AgentName], [Bio], [CompanyName], [CreatedAt], [Email], [IsActive], [IsEmailVerified], [LastLoginAt], [Location], [PasswordHash], [Phone], [ProfileImageUrl], [UpdatedAt])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+2025-11-05 14:55:16.760 +04:00 [INF] Agent registered successfully: info@chataway.com
+2025-11-05 14:55:16.765 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 14:55:16.774 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Register (WanderBuddy.Backend) in 660.4687ms
+2025-11-05 14:55:16.776 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Register (WanderBuddy.Backend)'
+2025-11-05 14:55:16.780 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/register - 200 null application/json; charset=utf-8 713.1735ms
+2025-11-05 14:59:02.620 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 14:59:02.628 +04:00 [INF] CORS policy execution successful.
+2025-11-05 14:59:02.630 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 10.4008ms
+2025-11-05 14:59:02.635 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 14:59:02.640 +04:00 [INF] CORS policy execution successful.
+2025-11-05 14:59:02.643 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 14:59:02.650 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 14:59:02.753 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 14:59:03.025 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 14:59:03.031 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 14:59:03.032 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 14:59:03.034 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 382.0761ms
+2025-11-05 14:59:03.036 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 14:59:03.037 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 401.8512ms
+2025-11-05 15:51:23.203 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 15:51:23.210 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:51:23.211 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 8.0093ms
+2025-11-05 15:51:23.214 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 15:51:23.217 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:51:23.220 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:51:23.222 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 15:51:23.244 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 15:51:23.406 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 15:51:23.409 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 15:51:23.410 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 15:51:23.411 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 186.9815ms
+2025-11-05 15:51:23.413 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:51:23.414 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 199.7632ms
+2025-11-05 15:55:05.196 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 15:55:05.199 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:55:05.201 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 5.1748ms
+2025-11-05 15:55:05.206 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 15:55:05.209 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:55:05.209 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:55:05.210 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 15:55:05.220 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 15:55:05.352 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 15:55:05.355 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 15:55:05.357 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 15:55:05.358 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 146.1448ms
+2025-11-05 15:55:05.360 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:55:05.361 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 154.9805ms
+2025-11-05 15:55:38.569 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 15:55:38.575 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:55:38.576 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 9.032ms
+2025-11-05 15:55:38.580 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 15:55:38.583 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:55:38.584 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:55:38.585 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 15:55:38.594 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 15:55:38.733 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 15:55:38.736 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 15:55:38.738 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 15:55:38.740 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 153.1187ms
+2025-11-05 15:55:38.742 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:55:38.743 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 162.6378ms
+2025-11-05 15:56:39.792 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 15:56:39.803 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:56:39.804 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 12.0442ms
+2025-11-05 15:56:39.810 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 15:56:39.812 +04:00 [INF] CORS policy execution successful.
+2025-11-05 15:56:39.813 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:56:39.815 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 15:56:39.824 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 15:56:39.976 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 15:56:39.979 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 15:56:39.980 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 15:56:39.982 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 164.9067ms
+2025-11-05 15:56:39.983 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 15:56:39.985 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 175.1446ms
+2025-11-05 16:07:51.346 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:07:51.349 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:07:51.351 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 5.1015ms
+2025-11-05 16:07:51.354 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 16:07:51.359 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:07:51.360 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:07:51.362 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:07:51.373 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:07:51.527 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 16:07:51.530 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 16:07:51.531 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 16:07:51.533 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 169.6614ms
+2025-11-05 16:07:51.535 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:07:51.547 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 192.9086ms
+2025-11-05 16:10:33.317 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:10:33.321 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:10:33.322 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 4.5809ms
+2025-11-05 16:10:33.326 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 16:10:33.328 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:10:33.329 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:10:33.330 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:10:33.337 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:10:33.500 +04:00 [INF] Executed DbCommand (18ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 16:10:33.503 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 16:10:33.504 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 16:10:33.505 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 172.9578ms
+2025-11-05 16:10:33.507 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:10:33.508 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 181.9867ms
+2025-11-05 16:12:21.122 +04:00 [INF] Application is shutting down...
+2025-11-05 16:14:34.459 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 16:14:34.739 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 16:14:34.754 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 16:14:34.759 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 16:14:34.762 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 16:14:34.777 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 16:14:34.789 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 16:14:34.791 +04:00 [INF] Database migrations applied successfully
+2025-11-05 16:14:34.802 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 16:14:34.857 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 16:14:34.859 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 16:14:34.860 +04:00 [INF] Hosting environment: Production
+2025-11-05 16:14:34.861 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 16:15:28.384 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:15:28.429 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 16:15:28.432 +04:00 [INF] CORS policy execution failed.
+2025-11-05 16:15:28.434 +04:00 [INF] Request origin http://localhost:3001 does not have permission to access the resource.
+2025-11-05 16:15:28.438 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 54.82ms
+2025-11-05 16:16:49.681 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:16:49.691 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:16:49.695 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 14.3319ms
+2025-11-05 16:16:49.702 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 16:16:49.710 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:16:49.734 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:16:49.751 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:16:49.956 +04:00 [INF] Executed DbCommand (18ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:16:50.297 +04:00 [INF] Executed DbCommand (17ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 16:16:50.321 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 16:16:50.326 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 16:16:50.344 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 586.8767ms
+2025-11-05 16:16:50.346 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:16:50.352 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 649.7533ms
+2025-11-05 16:47:48.449 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:47:48.453 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:47:48.456 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 6.0789ms
+2025-11-05 16:47:48.460 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 16:47:48.463 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:47:48.510 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:47:48.512 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:47:48.588 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:47:49.177 +04:00 [INF] Executed DbCommand (362ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 16:47:49.181 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 16:47:49.183 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 16:47:49.185 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 670.2579ms
+2025-11-05 16:47:49.187 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:47:49.189 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 729.1344ms
+2025-11-05 16:50:22.212 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 16:50:22.216 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:50:22.217 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 5.3089ms
+2025-11-05 16:50:22.222 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 51
+2025-11-05 16:50:22.226 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:50:22.229 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:50:22.231 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:50:22.242 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:50:22.375 +04:00 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-11-05 16:50:22.378 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 145.3077ms
+2025-11-05 16:50:22.379 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:50:22.381 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 401 null application/json; charset=utf-8 158.8035ms
+2025-11-05 16:50:26.904 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 16:50:26.913 +04:00 [INF] CORS policy execution successful.
+2025-11-05 16:50:26.921 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:50:26.926 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 16:50:26.939 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 16:50:27.100 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 16:50:27.103 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 16:50:27.104 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 16:50:27.107 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 173.4334ms
+2025-11-05 16:50:27.110 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 16:50:27.112 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 207.3128ms
+2025-11-05 18:16:47.989 +04:00 [INF] Application is shutting down...
+2025-11-05 18:16:52.054 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 18:16:52.299 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:16:52.316 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:16:52.319 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:16:52.321 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:16:52.336 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 18:16:52.345 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 18:16:52.347 +04:00 [INF] Database migrations applied successfully
+2025-11-05 18:16:52.359 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 18:16:52.418 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 18:16:52.421 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 18:16:52.422 +04:00 [INF] Hosting environment: Production
+2025-11-05 18:16:52.422 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 18:17:24.130 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 18:17:24.162 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 18:17:24.165 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:17:24.170 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 41.2668ms
+2025-11-05 18:17:24.177 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 18:17:24.183 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:17:24.215 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:17:24.230 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 18:17:24.406 +04:00 [INF] Executed DbCommand (16ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 18:17:24.676 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 18:17:24.699 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 18:17:24.704 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 18:17:24.721 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 485.8682ms
+2025-11-05 18:17:24.723 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:17:24.727 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 550.2175ms
+2025-11-05 18:21:16.653 +04:00 [INF] Application is shutting down...
+2025-11-05 18:21:33.161 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 18:21:33.432 +04:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:21:33.458 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:21:33.462 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:21:33.465 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:21:33.478 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 18:21:33.491 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 18:21:33.493 +04:00 [INF] Database migrations applied successfully
+2025-11-05 18:21:33.507 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 18:21:33.569 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 18:21:33.573 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 18:21:33.574 +04:00 [INF] Hosting environment: Production
+2025-11-05 18:21:33.575 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 18:22:05.605 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 18:22:05.644 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 18:22:05.648 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:22:05.652 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 48.5386ms
+2025-11-05 18:22:05.660 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 18:22:05.667 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:22:05.693 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:22:05.712 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 18:22:06.012 +04:00 [INF] Executed DbCommand (23ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 18:22:06.408 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 18:22:06.442 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 18:22:06.447 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 18:22:06.469 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 751.723ms
+2025-11-05 18:22:06.471 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:22:06.476 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 816.0573ms
+2025-11-05 18:25:04.230 +04:00 [INF] Application is shutting down...
+2025-11-05 18:25:18.851 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-05 18:25:19.123 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:25:19.151 +04:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:25:19.157 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-05 18:25:19.161 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-05 18:25:19.180 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-05 18:25:19.198 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-05 18:25:19.199 +04:00 [INF] Database migrations applied successfully
+2025-11-05 18:25:19.212 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-05 18:25:19.273 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-05 18:25:19.275 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-05 18:25:19.277 +04:00 [INF] Hosting environment: Production
+2025-11-05 18:25:19.277 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-05 18:25:54.729 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-05 18:25:54.766 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-05 18:25:54.768 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:25:54.772 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 44.3017ms
+2025-11-05 18:25:54.780 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-05 18:25:54.787 +04:00 [INF] CORS policy execution successful.
+2025-11-05 18:25:54.811 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:25:54.826 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-05 18:25:55.075 +04:00 [INF] Executed DbCommand (25ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-05 18:25:55.427 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-05 18:25:55.457 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-05 18:25:55.462 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-05 18:25:55.483 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 650.0376ms
+2025-11-05 18:25:55.485 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-05 18:25:55.492 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 712.3268ms

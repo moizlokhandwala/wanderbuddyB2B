@@ -65,25 +65,33 @@ export default function AnalyticsPage() {
   };
 
   return (
-    <div className="p-6">
+    <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
-          <p className="text-gray-600 mt-1">Track your business performance and insights</p>
-        </div>
-        
-        <div className="flex space-x-3">
-          <button className="flex items-center space-x-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
-            <Filter className="h-4 w-4" />
-            <span>Filter</span>
-          </button>
-          <button className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700">
-            <Download className="h-4 w-4" />
-            <span>Export</span>
-          </button>
+      <div className="bg-white border-b border-gray-200 flex-shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
+              <p className="text-gray-600 mt-1">Track your business performance and insights</p>
+            </div>
+            
+            <div className="flex space-x-3">
+              <button className="flex items-center space-x-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
+                <Filter className="h-4 w-4" />
+                <span>Filter</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700">
+                <Download className="h-4 w-4" />
+                <span>Export</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Main Content */}
+      <div className="flex-1 overflow-y-auto min-h-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
       {/* KPI Cards */}
       <div className="grid md:grid-cols-4 gap-6 mb-8">
@@ -299,6 +307,8 @@ export default function AnalyticsPage() {
           </table>
         </div>
       </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

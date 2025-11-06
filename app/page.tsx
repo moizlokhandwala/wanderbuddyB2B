@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Plane from 'lucide-react/dist/esm/icons/plane';
 import Building from 'lucide-react/dist/esm/icons/building';
@@ -11,20 +11,50 @@ import Map from 'lucide-react/dist/esm/icons/map';
 import Zap from 'lucide-react/dist/esm/icons/zap';
 import TrendingUp from 'lucide-react/dist/esm/icons/trending-up';
 import Shield from 'lucide-react/dist/esm/icons/shield';
-import AuthModal from '@/components/AuthModal'
+import AuthModalNew from '@/components/AuthModalNew'
 import ChatInterface from '@/components/ChatInterface'
 import { ChatProvider } from '@/contexts/ChatContext'
 import { AgentProvider } from '@/contexts/AgentContext'
+import { useAuth } from '@/contexts/AuthContext'
 import ErrorBoundary from '@/components/ui/ErrorBoundary'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 export default function Home() {
   const [showAuth, setShowAuth] = useState(false)
-  const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot'>('login')
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
   const [showChat, setShowChat] = useState(false)
+  const { isAuthenticated, logout, agent } = useAuth()
+  const router = useRouter()
+  const searchParams = useSearchParams()
 
-  const handleAuthClick = (mode: 'login' | 'register' | 'forgot') => {
-    setAuthMode(mode)
-    setShowAuth(true)
+  // Check for redirect parameter and redirect after authentication
+  useEffect(() => {
+    // Only redirect if there's a specific redirect parameter, don't auto-redirect to dashboard
+    if (isAuthenticated && searchParams.get('redirect')) {
+      console.log('🎬 DEMO: Redirecting to specific redirect path');
+      const redirectPath = searchParams.get('redirect');
+      router.push(redirectPath!);
+    }
+  }, [isAuthenticated, searchParams, router])
+
+  const handleAuthClick = (mode: 'login' | 'register') => {
+    console.log('handleAuthClick called with mode:', mode);
+    console.log('isAuthenticated:', isAuthenticated);
+    
+    if (isAuthenticated) {
+      // If user is authenticated, redirect to dashboard
+      console.log('User is authenticated, redirecting to dashboard');
+      router.push('/dashboard');
+    } else {
+      console.log('User not authenticated, showing auth modal');
+      setAuthMode(mode);
+      setShowAuth(true);
+      console.log('showAuth set to true, authMode set to:', mode);
+    }
+  };
+
+  const handleLogout = () => {
+    logout()
   }
 
   const handleTryDemo = () => {
@@ -35,7 +65,7 @@ export default function Home() {
     return (
       <ErrorBoundary>
         <AgentProvider>
-          <ChatProvider isUserLoggedIn={false}>
+          <ChatProvider isUserLoggedIn={isAuthenticated}>
             <ChatInterface onBack={() => setShowChat(false)} />
           </ChatProvider>
         </AgentProvider>
@@ -64,18 +94,47 @@ export default function Home() {
             </div>
             
             <div className="flex items-center space-x-4">
-              <button
-                onClick={() => handleAuthClick('login')}
-                className="px-4 py-2 text-primary-600 hover:text-primary-700 font-medium transition-colors"
-              >
-                Agent Login
-              </button>
-              <button
-                onClick={() => handleAuthClick('register')}
-                className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium"
-              >
-                Register Agency
-              </button>
+              {isAuthenticated ? (
+                <>
+                  <div className="flex items-center space-x-2">
+                    <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
+                      🎬 Demo Mode
+                    </span>
+                    <span className="text-adventure-600">Welcome, {agent?.agentName || 'Demo Agent'}</span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      console.log('🏠 HOME: Dashboard button clicked, isAuthenticated:', isAuthenticated);
+                      console.log('🏠 HOME: About to navigate to /dashboard');
+                      router.push('/dashboard');
+                    }}
+                    className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium"
+                  >
+                    🚀 Go to Dashboard
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => handleAuthClick('login')}
+                    className="px-4 py-2 text-primary-600 hover:text-primary-700 font-medium transition-colors"
+                  >
+                    Agent Login
+                  </button>
+                  <button
+                    onClick={() => handleAuthClick('register')}
+                    className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium"
+                  >
+                    Register Agency
+                  </button>
+                </>
+              )}
             </div>
           </nav>
         </motion.header>
@@ -285,10 +344,10 @@ export default function Home() {
 
         {/* Auth Modal */}
         {showAuth && (
-          <AuthModal
-            mode={authMode}
+          <AuthModalNew
+            isOpen={showAuth}
             onClose={() => setShowAuth(false)}
-            onModeChange={setAuthMode}
+            initialMode={authMode}
           />
         )}
         </div>

@@ -35,36 +35,67 @@ export default function DayItinerary({
       className="space-y-4"
     >
       {/* Day Header */}
-      <div className="w-full flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border border-primary-200 hover:shadow-md transition-all group">
+      <div className={`w-full flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border transition-all group ${
+        dayItinerary.isCollapsed 
+          ? 'border-gray-200 bg-gray-50' 
+          : 'border-primary-200 hover:shadow-md'
+      }`}>
         <button
           onClick={() => onToggleCollapse(dayIndex)}
           className="flex items-center space-x-3 flex-1 text-left"
         >
-          <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
-            <span className="text-primary-600 font-bold text-xs whitespace-nowrap">Day {dayItinerary.day}</span>
+          <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
+            dayItinerary.isCollapsed 
+              ? 'bg-gray-200 text-gray-600' 
+              : 'bg-primary-100 text-primary-600'
+          }`}>
+            <span className="font-bold text-xs whitespace-nowrap">Day {dayItinerary.day}</span>
           </div>
           <div>
-            <h3 className="font-semibold text-adventure-800">{dayItinerary.date}</h3>
-            <p className="text-sm text-adventure-600">{dayItinerary.items.length} activities • ${dayItinerary.totalCost}</p>
+            <h3 className={`font-semibold transition-colors ${
+              dayItinerary.isCollapsed ? 'text-gray-600' : 'text-adventure-800'
+            }`}>
+              {dayItinerary.date}
+            </h3>
+            <p className={`text-sm transition-colors ${
+              dayItinerary.isCollapsed ? 'text-gray-500' : 'text-adventure-600'
+            }`}>
+              {dayItinerary.items.length} activities • ${dayItinerary.totalCost}
+              {dayItinerary.isCollapsed && (
+                <span className="ml-2 px-2 py-1 bg-gray-200 text-gray-600 text-xs rounded-full">
+                  Collapsed
+                </span>
+              )}
+            </p>
           </div>
         </button>
         <div className="flex items-center space-x-2">
           {/* Map Icon */}
           <button
             onClick={() => onMapClick(dayItinerary)}
-            className="p-2 hover:bg-primary-100 rounded-lg transition-colors group/map"
+            className={`p-2 rounded-lg transition-colors group/map ${
+              dayItinerary.isCollapsed 
+                ? 'hover:bg-gray-200 text-gray-500' 
+                : 'hover:bg-primary-100 text-primary-600'
+            }`}
             title={`View map for Day ${dayItinerary.day}`}
           >
-            <MapPin className="h-4 w-4 text-primary-600 group-hover/map:text-primary-700" />
+            <MapPin className={`h-4 w-4 transition-colors ${
+              dayItinerary.isCollapsed 
+                ? 'group-hover/map:text-gray-600' 
+                : 'group-hover/map:text-primary-700'
+            }`} />
           </button>
           <button
             onClick={() => onToggleCollapse(dayIndex)}
-            className="p-1"
+            className={`p-1 rounded transition-colors ${
+              dayItinerary.isCollapsed ? 'text-gray-400' : 'text-adventure-400'
+            }`}
           >
             {dayItinerary.isCollapsed ? (
-              <ChevronRight className="h-5 w-5 text-adventure-400" />
+              <ChevronRight className="h-5 w-5" />
             ) : (
-              <ChevronDown className="h-5 w-5 text-adventure-400" />
+              <ChevronDown className="h-5 w-5" />
             )}
           </button>
         </div>
@@ -72,7 +103,13 @@ export default function DayItinerary({
 
       {/* Day Items */}
       {!dayItinerary.isCollapsed && (
-        <div className="space-y-4">
+        <motion.div 
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="space-y-4 overflow-hidden"
+        >
           <DndContext
             sensors={sensors}
             collisionDetection={closestCenter}
@@ -88,7 +125,7 @@ export default function DayItinerary({
               ))}
             </SortableContext>
           </DndContext>
-        </div>
+        </motion.div>
       )}
     </motion.div>
   )

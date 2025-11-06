@@ -9,6 +9,8 @@ import Bot from 'lucide-react/dist/esm/icons/bot'
 import { useState, useEffect } from 'react'
 import cartService from '../../services/cartService'
 import { useAgent } from '@/contexts/AgentContext'
+import { useChatContext } from '@/contexts/ChatContext'
+import CustomerSelector from './CustomerSelector'
 
 interface ChatHeaderProps {
   onBack: () => void
@@ -27,6 +29,7 @@ export default function ChatHeader({
 }: ChatHeaderProps) {
   const [cartItemCount, setCartItemCount] = useState(0)
   const { user } = useAgent()
+  const { selectedCustomer, setSelectedCustomer } = useChatContext()
   const agentProfile = user?.profile as any
 
   useEffect(() => {
@@ -70,13 +73,25 @@ export default function ChatHeader({
           <div>
             <h1 className="text-xl font-bold text-adventure-800">AI Itinerary Generator</h1>
             <p className="text-sm text-adventure-600">
-              {agentProfile ? `Creating for ${agentProfile.agencyName}` : 'Plan your perfect trip'}
+              {selectedCustomer 
+                ? `Creating for: ${selectedCustomer.name}` 
+                : agentProfile 
+                ? `Creating for ${agentProfile.agencyName}` 
+                : 'Plan your perfect trip'
+              }
             </p>
           </div>
         </div>
       </div>
       
-      <div className="flex items-center space-x-2">
+      <div className="flex items-center space-x-3">
+        {/* Customer Selector */}
+        <CustomerSelector
+          selectedCustomer={selectedCustomer}
+          onCustomerSelect={setSelectedCustomer}
+          className="hidden md:block"
+        />
+        
         {/* Search */}
         <button
           onClick={onSearchClick}

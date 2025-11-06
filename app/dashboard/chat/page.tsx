@@ -2,13 +2,13 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAgent } from '@/contexts/AgentContext';
-import ChatInterface from '@/components/ChatInterface';
+import { useAuth } from '@/contexts/AuthContext';
+import TripPlanningLayout from '@/components/chat/TripPlanningLayout';
 import { ChatProvider } from '@/contexts/ChatContext';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
 
-export default function AgentChatPage() {
-  const { user, isAuthenticated, isLoading } = useAgent();
+export default function TripPlanningPage() {
+  const { agent, isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -25,14 +25,16 @@ export default function AgentChatPage() {
     );
   }
 
-  if (!isAuthenticated || !user) {
+  if (!isAuthenticated || !agent) {
     return null;
   }
 
   return (
     <ErrorBoundary>
       <ChatProvider isUserLoggedIn={true}>
-        <ChatInterface onBack={() => router.push('/dashboard')} />
+        <div className="h-screen">
+          <TripPlanningLayout onBack={() => router.push('/dashboard')} />
+        </div>
       </ChatProvider>
     </ErrorBoundary>
   );

@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
-import { AgentProvider, useAgent } from '@/contexts/AgentContext';
-import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
+import { AgentProvider } from '@/contexts/AgentContext';
+import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Header from '@/components/dashboard/Header';
 import LayoutDashboard from 'lucide-react/dist/esm/icons/layout-dashboard';
 import Users from 'lucide-react/dist/esm/icons/users';
 import Building from 'lucide-react/dist/esm/icons/building';
@@ -18,89 +19,81 @@ import Plane from 'lucide-react/dist/esm/icons/plane';
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'AI Chat', href: '/dashboard/chat', icon: MessageCircle },
+  { name: 'Trip Planning', href: '/dashboard/chat', icon: MessageCircle },
   { name: 'My Customers', href: '/dashboard/customers', icon: Users },
   { name: 'My Vendors', href: '/dashboard/vendors', icon: Building },
-  { name: 'My Itineraries', href: '/dashboard/itineraries', icon: Map },
+  { name: 'Trip Library', href: '/dashboard/itineraries', icon: Map },
   { name: 'Analytics', href: '/dashboard/analytics', icon: BarChart3 },
-  { name: 'Profile', href: '/dashboard/profile', icon: User },
-  { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
 function DashboardSidebar() {
-  const { user, logout } = useAgent();
-  const router = useRouter();
+  const { agent, logout } = useAuth();
   const pathname = usePathname();
 
   const handleLogout = async () => {
-    await logout();
-    router.push('/');
+    console.log('🎬 DEMO: Logout clicked');
+    logout();
   };
-
-  const agentProfile = user?.profile as any;
 
   return (
     <div className="w-64 bg-white shadow-lg flex flex-col h-full">
-      {/* Logo and Agency Info */}
-      <div className="p-6 border-b">
-        <div className="flex items-center space-x-2 mb-4">
-          <Plane className="h-8 w-8 text-primary-600" />
+      {/* Logo and Company */}
+      <div className="p-4 border-b">
+        <div className="flex items-center space-x-2 mb-1">
+          <Plane className="h-6 w-6 text-primary-600" />
           <span className="text-xl font-bold text-gray-900">WanderBuddy</span>
         </div>
-        {agentProfile && (
-          <div className="text-sm">
-            <p className="font-medium text-gray-900 truncate">{agentProfile.agencyName}</p>
-            <p className="text-gray-600 truncate">{agentProfile.agentName}</p>
+        {agent?.companyName && (
+          <div className="text-sm text-gray-600 truncate" title={agent.companyName}>
+            {agent.companyName}
           </div>
         )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6">
-        <ul className="space-y-2">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <li key={item.name}>
-                <Link 
-                  href={item.href} 
-                  className={`flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive 
-                      ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-600' 
-                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
-                  }`}
-                >
-                  <item.icon className={`h-5 w-5 mr-3 ${isActive ? 'text-primary-600' : 'text-gray-500'}`} />
-                  {item.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <nav className="flex-1 p-4 space-y-1">
+        {navigation.map((item) => {
+          const isActive = pathname === item.href;
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                isActive
+                  ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-500'
+                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+              }`}
+            >
+              <item.icon
+                className={`mr-3 h-5 w-5 ${
+                  isActive ? 'text-primary-500' : 'text-gray-400 group-hover:text-gray-500'
+                }`}
+              />
+              {item.name}
+            </Link>
+          );
+        })}
       </nav>
 
-      {/* User Profile and Logout */}
+      {/* User Profile & Logout */}
       <div className="p-4 border-t">
-        <div className="flex items-center space-x-3 mb-4">
-          <img
-            src={user?.avatarUrl || "https://ui-avatars.com/api/?name=" + encodeURIComponent(agentProfile?.agentName || "Agent")}
-            alt={agentProfile?.agentName || "Agent"}
-            className="w-10 h-10 rounded-full"
-          />
+        <div className="flex items-center space-x-3 mb-3">
+          <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+            <User className="h-4 w-4 text-primary-600" />
+          </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate">
-              {agentProfile?.agentName || "Agent"}
+              {agent?.agentName || 'Agent'}
             </p>
-            <p className="text-xs text-gray-500 truncate">Travel Agent</p>
+            <p className="text-xs text-gray-500 truncate">{agent?.email || 'demo@wanderbuddy.com'}</p>
           </div>
         </div>
-        
         <button
           onClick={handleLogout}
-          className="flex items-center w-full px-3 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+          className="w-full flex items-center px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-md transition-colors"
         >
-          <LogOut className="h-4 w-4 mr-3 text-gray-500" />
-          Sign Out
+          <LogOut className="mr-3 h-4 w-4" />
+          Sign out
         </button>
       </div>
     </div>
@@ -108,38 +101,44 @@ function DashboardSidebar() {
 }
 
 function DashboardContent({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAgent();
-  const router = useRouter();
+  const { agent } = useAuth();
+  const [mounted, setMounted] = useState(false);
 
+  // Ensure component is mounted on client side
   React.useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      router.push('/');
-    }
-  }, [isAuthenticated, isLoading, router]);
+    console.log('Dashboard: Loading for agent:', agent?.agentName);
+    setMounted(true);
+  }, [agent]);
 
-  if (isLoading) {
+  if (!mounted) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <div className="text-lg">Loading dashboard...</div>
       </div>
     );
-  }
-
-  if (!isAuthenticated) {
-    return null;
   }
 
   return (
     <div className="flex h-screen bg-gray-50">
       <DashboardSidebar />
-      <main className="flex-1 overflow-auto">
-        {children}
-      </main>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <Header />
+        {/* Main Content */}
+        <main className="flex-1 overflow-auto">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  console.log('🎬 DEMO Dashboard Layout: Rendering');
+  
   return (
     <AgentProvider>
       <DashboardContent>

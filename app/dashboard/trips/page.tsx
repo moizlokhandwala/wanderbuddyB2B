@@ -46,8 +46,31 @@ export default function TripsPage() {
 
   const totalPages = Math.ceil(filteredTrips.length / TRIPS_PER_PAGE);
 
-  if (isLoading) return <div className="flex justify-center items-center h-full"><Loader className="h-12 w-12 animate-spin text-primary-500" /></div>;
-  if (error) return <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md"><p>Error: {error.message}</p></div>;
+  if (isLoading) {
+    return (
+      <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
+        <div className="flex-1 overflow-y-auto min-h-0">
+          <div className="flex justify-center items-center h-full">
+            <Loader className="h-12 w-12 animate-spin text-primary-500" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
+        <div className="flex-1 overflow-y-auto min-h-0">
+          <div className="max-w-7xl mx-auto px-6 py-8">
+            <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md">
+              <p>Error: {error.message}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const TabButton = ({ tabName, label }: { tabName: string; label: string }) => (
     <button
@@ -70,13 +93,22 @@ export default function TripsPage() {
   );
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-800 mb-4 sm:mb-0">My Trips</h1>
-        <Link href="/chat" className="btn-primary flex items-center">
-          <Plus className="h-4 w-4 mr-2" />Plan New Trip
-        </Link>
+    <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 flex-shrink-0">
+        <div className="max-w-7xl mx-auto px-6 py-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <h1 className="text-3xl font-bold text-gray-800 mb-4 sm:mb-0">My Trips</h1>
+            <Link href="/chat" className="btn-primary flex items-center">
+              <Plus className="h-4 w-4 mr-2" />Plan New Trip
+            </Link>
+          </div>
+        </div>
       </div>
+
+      {/* Main content area */}
+      <div className="flex-1 overflow-y-auto min-h-0">
+        <div className="max-w-7xl mx-auto px-6 py-8">
 
       <div className="mb-6">
         <div className="flex space-x-2 border-b border-gray-200">
@@ -117,6 +149,8 @@ export default function TripsPage() {
           </div>
         </>
       ) : <EmptyState />}
+        </div>
+      </div>
     </div>
   );
 }

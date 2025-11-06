@@ -1,0 +1,605 @@
+2025-11-06 15:32:01.286 +04:00 [WRN] The property 'Customer.Preferences' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-11-06 15:32:01.788 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-06 15:32:01.804 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-06 15:32:01.807 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-06 15:32:01.808 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-11-06 15:32:01.829 +04:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-11-06 15:32:01.843 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-11-06 15:32:01.845 +04:00 [INF] Database migrations applied successfully
+2025-11-06 15:32:01.857 +04:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-06 15:32:01.996 +04:00 [INF] Now listening on: http://localhost:5000
+2025-11-06 15:32:01.998 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-06 15:32:02.000 +04:00 [INF] Hosting environment: Production
+2025-11-06 15:32:02.001 +04:00 [INF] Content root path: C:\Extra\AI Projects\WanderBuddy_B2B\backend
+2025-11-06 15:35:58.494 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:35:58.494 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:35:58.540 +04:00 [WRN] Failed to determine the https port for redirect.
+2025-11-06 15:35:58.543 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:35:58.543 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:35:58.548 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 56.2863ms
+2025-11-06 15:35:58.548 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 56.0563ms
+2025-11-06 15:35:58.555 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:35:58.572 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:35:58.674 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:35:58.696 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:35:59.117 +04:00 [INF] Executed DbCommand (36ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:35:59.228 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:35:59.259 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:35:59.261 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 555.1797ms
+2025-11-06 15:35:59.263 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:35:59.268 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:35:59.273 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:35:59.278 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 723.2126ms
+2025-11-06 15:35:59.279 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:35:59.369 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:35:59.374 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:35:59.376 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 84.4448ms
+2025-11-06 15:35:59.378 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:35:59.379 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 120.7742ms
+2025-11-06 15:36:16.062 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:36:16.063 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:36:16.065 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:16.069 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:16.070 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.754ms
+2025-11-06 15:36:16.071 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.6369ms
+2025-11-06 15:36:16.078 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:36:16.082 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:16.087 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:36:16.089 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:36:16.112 +04:00 [INF] Executed DbCommand (13ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:36:16.116 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:36:16.119 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 27.5611ms
+2025-11-06 15:36:16.120 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:36:16.121 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:36:16.124 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:16.125 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 46.9224ms
+2025-11-06 15:36:16.126 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:36:16.130 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:36:16.135 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:36:16.138 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:36:16.140 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.5088ms
+2025-11-06 15:36:16.142 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:36:16.143 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 23.2212ms
+2025-11-06 15:36:34.225 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-06 15:36:34.232 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:34.234 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 8.6577ms
+2025-11-06 15:36:34.241 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-06 15:36:34.251 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:36:34.256 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-06 15:36:34.273 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:36:34.365 +04:00 [INF] Executed DbCommand (18ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:36:34.688 +04:00 [INF] Executed DbCommand (27ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-06 15:36:34.718 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-06 15:36:34.720 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-06 15:36:34.723 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 446.1195ms
+2025-11-06 15:36:34.724 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-06 15:36:34.726 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 485.2301ms
+2025-11-06 15:43:39.969 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:43:39.969 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:43:39.973 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:43:39.975 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:43:39.976 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.3663ms
+2025-11-06 15:43:39.978 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.6273ms
+2025-11-06 15:43:39.983 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:43:39.989 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:43:39.990 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:43:39.992 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:43:40.006 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:43:40.009 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:43:40.010 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 16.4405ms
+2025-11-06 15:43:40.011 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:43:40.012 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:43:40.025 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:43:40.028 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 44.3786ms
+2025-11-06 15:43:40.033 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:43:40.040 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:43:40.044 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:43:40.047 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:43:40.049 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.0876ms
+2025-11-06 15:43:40.051 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:43:40.052 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 40.6036ms
+2025-11-06 15:48:30.841 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:48:30.841 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:48:30.845 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:30.848 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:30.850 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.479ms
+2025-11-06 15:48:30.851 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 9.4734ms
+2025-11-06 15:48:30.854 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:48:30.865 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:30.866 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:30.868 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:48:30.878 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:48:30.883 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:48:30.887 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 16.4814ms
+2025-11-06 15:48:30.888 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:48:30.890 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:30.893 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:30.895 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 41.3566ms
+2025-11-06 15:48:30.898 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:30.907 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:48:30.914 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:48:30.920 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:48:30.922 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 11.2187ms
+2025-11-06 15:48:30.924 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:30.925 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 37.1542ms
+2025-11-06 15:48:39.642 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:48:39.643 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:48:39.646 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:39.649 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:39.651 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.2488ms
+2025-11-06 15:48:39.651 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.355ms
+2025-11-06 15:48:39.655 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:48:39.662 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:39.664 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:39.666 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:48:39.670 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:48:39.673 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:48:39.675 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.7322ms
+2025-11-06 15:48:39.676 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:48:39.677 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:39.680 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:48:39.682 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 27.3027ms
+2025-11-06 15:48:39.684 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:39.692 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:48:39.698 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:48:39.701 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:48:39.703 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.9546ms
+2025-11-06 15:48:39.704 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:48:39.706 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 29.6769ms
+2025-11-06 15:49:33.677 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-11-06 15:49:33.685 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:49:33.697 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 19.5305ms
+2025-11-06 15:49:33.711 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 52
+2025-11-06 15:49:33.713 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:49:33.714 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-06 15:49:33.715 +04:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AuthResponseDto]] Login(WanderBuddy.Backend.DTOs.AgentLoginDto) on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:49:33.726 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__ToLowerInvariant_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Email] = @__ToLowerInvariant_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:49:33.947 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Agents] SET [LastLoginAt] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2025-11-06 15:49:33.950 +04:00 [INF] Agent logged in successfully: info@chataway.com
+2025-11-06 15:49:33.951 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AuthResponseDto'.
+2025-11-06 15:49:33.952 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend) in 235.1685ms
+2025-11-06 15:49:33.953 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.Login (WanderBuddy.Backend)'
+2025-11-06 15:49:33.954 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 242.6839ms
+2025-11-06 15:53:06.635 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:53:06.637 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:53:06.641 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:53:06.643 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:53:06.644 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 9.1733ms
+2025-11-06 15:53:06.645 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.2563ms
+2025-11-06 15:53:06.652 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:53:06.657 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:53:06.658 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:53:06.660 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:53:06.668 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:53:06.670 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:53:06.672 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 10.7483ms
+2025-11-06 15:53:06.673 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:53:06.673 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:53:06.675 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:53:06.676 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 24.2913ms
+2025-11-06 15:53:06.677 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:53:06.683 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:53:06.689 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:53:06.693 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:53:06.695 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 8.1831ms
+2025-11-06 15:53:06.697 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:53:06.699 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 25.6947ms
+2025-11-06 15:59:06.869 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:59:06.871 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:59:06.873 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:06.876 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:06.877 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.6899ms
+2025-11-06 15:59:06.878 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.0077ms
+2025-11-06 15:59:06.885 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:59:06.888 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:06.889 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:06.890 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:59:06.901 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:59:06.904 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:59:06.907 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 14.5228ms
+2025-11-06 15:59:06.907 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:59:06.908 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:06.911 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:06.912 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 27.1395ms
+2025-11-06 15:59:06.913 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:06.921 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:59:06.925 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:59:06.928 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:59:06.930 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.3582ms
+2025-11-06 15:59:06.932 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:06.934 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 26.7469ms
+2025-11-06 15:59:30.490 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:59:30.492 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 15:59:30.496 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:30.502 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:30.504 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 13.7788ms
+2025-11-06 15:59:30.505 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 13.0033ms
+2025-11-06 15:59:30.510 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:59:30.520 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:30.523 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:30.525 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:59:30.539 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:59:30.542 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:59:30.544 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 12.6365ms
+2025-11-06 15:59:30.546 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 15:59:30.546 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:30.553 +04:00 [INF] CORS policy execution successful.
+2025-11-06 15:59:30.555 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 44.7813ms
+2025-11-06 15:59:30.557 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:30.566 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 15:59:30.572 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 15:59:30.576 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 15:59:30.578 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 8.4196ms
+2025-11-06 15:59:30.582 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 15:59:30.584 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 37.9371ms
+2025-11-06 16:00:50.391 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:00:50.393 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:00:50.397 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:00:50.401 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:00:50.403 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 12.0519ms
+2025-11-06 16:00:50.404 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 11.1474ms
+2025-11-06 16:00:50.411 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:00:50.425 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:00:50.427 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:00:50.433 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:00:50.445 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:00:50.451 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:00:50.454 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 15.8781ms
+2025-11-06 16:00:50.455 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:00:50.457 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:00:50.460 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:00:50.461 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 50.1955ms
+2025-11-06 16:00:50.463 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:00:50.472 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:00:50.476 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:00:50.479 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:00:50.483 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 9.1084ms
+2025-11-06 16:00:50.486 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:00:50.487 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 31.451ms
+2025-11-06 16:04:00.346 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:04:00.346 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:04:00.350 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:04:00.352 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:04:00.353 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.644ms
+2025-11-06 16:04:00.354 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.2732ms
+2025-11-06 16:04:00.359 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:04:00.371 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:04:00.374 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:04:00.376 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:04:00.386 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:04:00.390 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:04:00.393 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 13.1415ms
+2025-11-06 16:04:00.394 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:04:00.395 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:04:00.400 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:04:00.404 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 44.7347ms
+2025-11-06 16:04:00.406 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:04:00.415 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:04:00.420 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:04:00.425 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:04:00.428 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 8.9904ms
+2025-11-06 16:04:00.429 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:04:00.431 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 37.7203ms
+2025-11-06 16:11:08.304 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:11:08.305 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:11:08.308 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:11:08.310 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:11:08.311 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.1611ms
+2025-11-06 16:11:08.312 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.4287ms
+2025-11-06 16:11:08.316 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:11:08.323 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:11:08.324 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:11:08.325 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:11:08.337 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:11:08.340 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:11:08.342 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 15.0359ms
+2025-11-06 16:11:08.343 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:11:08.344 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:11:08.352 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:11:08.355 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 38.3674ms
+2025-11-06 16:11:08.357 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:11:08.368 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:11:08.373 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:11:08.376 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:11:08.378 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.6256ms
+2025-11-06 16:11:08.380 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:11:08.382 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 38.8556ms
+2025-11-06 16:13:09.755 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:09.756 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:09.763 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:09.764 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.087ms
+2025-11-06 16:13:09.759 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:09.766 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:09.771 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:09.773 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:09.776 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:09.768 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 12.4064ms
+2025-11-06 16:13:09.787 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:09.790 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:09.791 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 9.0462ms
+2025-11-06 16:13:09.793 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:09.793 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:09.796 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:09.797 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 30.7638ms
+2025-11-06 16:13:09.798 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:09.803 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:09.808 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:09.811 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:09.813 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.4367ms
+2025-11-06 16:13:09.814 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:09.816 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 23.3324ms
+2025-11-06 16:13:44.787 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:44.788 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:44.790 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:44.793 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:44.794 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 6.8441ms
+2025-11-06 16:13:44.796 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.6986ms
+2025-11-06 16:13:44.799 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:44.805 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:44.807 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:44.808 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:44.815 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:44.819 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:44.821 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 11.5465ms
+2025-11-06 16:13:44.823 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:44.824 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:44.827 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:44.828 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 29.1196ms
+2025-11-06 16:13:44.830 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:44.835 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:44.839 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:44.842 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:44.844 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.593ms
+2025-11-06 16:13:44.846 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:44.848 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 24.7454ms
+2025-11-06 16:13:49.813 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:49.815 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:13:49.818 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:49.821 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:49.822 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.7574ms
+2025-11-06 16:13:49.824 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.0919ms
+2025-11-06 16:13:49.832 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:49.839 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:49.840 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:49.841 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:49.844 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:49.849 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:49.851 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 8.9714ms
+2025-11-06 16:13:49.852 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:13:49.853 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:49.856 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:13:49.857 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 25.5122ms
+2025-11-06 16:13:49.859 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:49.864 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:13:49.870 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:13:49.874 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:13:49.875 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 8.0873ms
+2025-11-06 16:13:49.877 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:13:49.878 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 25.418ms
+2025-11-06 16:14:22.578 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:14:22.580 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:14:22.585 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:14:22.586 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 5.4764ms
+2025-11-06 16:14:22.582 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:14:22.588 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 10.4659ms
+2025-11-06 16:14:22.589 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:14:22.595 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:14:22.597 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:14:22.599 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:14:22.604 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:14:22.608 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:14:22.610 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.7428ms
+2025-11-06 16:14:22.610 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:14:22.611 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:14:22.613 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:14:22.614 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 25.4591ms
+2025-11-06 16:14:22.616 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:14:22.620 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:14:22.624 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:14:22.627 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:14:22.628 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 5.908ms
+2025-11-06 16:14:22.630 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:14:22.632 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 21.1453ms
+2025-11-06 16:19:38.758 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:19:38.758 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:19:38.761 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:38.764 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:38.765 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.1759ms
+2025-11-06 16:19:38.766 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 7.2267ms
+2025-11-06 16:19:38.769 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:19:38.775 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:38.776 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:38.778 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:19:38.789 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:19:38.792 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:19:38.793 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 12.6562ms
+2025-11-06 16:19:38.794 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:19:38.795 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:38.798 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:38.800 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 30.3271ms
+2025-11-06 16:19:38.802 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:38.806 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:19:38.809 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:19:38.813 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:19:38.815 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.6601ms
+2025-11-06 16:19:38.817 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:38.818 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 24.1418ms
+2025-11-06 16:19:59.018 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:19:59.020 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:19:59.022 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:59.025 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:59.026 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 8.0699ms
+2025-11-06 16:19:59.027 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 6.3121ms
+2025-11-06 16:19:59.031 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:19:59.037 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:59.038 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:59.040 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:19:59.044 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:19:59.047 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:19:59.049 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 7.1011ms
+2025-11-06 16:19:59.050 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:19:59.051 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:59.054 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:19:59.055 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 24.5374ms
+2025-11-06 16:19:59.056 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:59.061 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:19:59.066 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:19:59.069 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:19:59.071 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.8511ms
+2025-11-06 16:19:59.072 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:19:59.073 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 22.9909ms
+2025-11-06 16:20:36.407 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:20:36.408 +04:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - null null
+2025-11-06 16:20:36.411 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:20:36.415 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:20:36.416 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 9.1763ms
+2025-11-06 16:20:36.418 +04:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/profile - 204 null null 9.9053ms
+2025-11-06 16:20:36.421 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:20:36.428 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:20:36.429 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:20:36.431 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:20:36.439 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:20:36.441 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:20:36.443 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 9.3355ms
+2025-11-06 16:20:36.443 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/auth/profile - application/json null
+2025-11-06 16:20:36.444 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:20:36.447 +04:00 [INF] CORS policy execution successful.
+2025-11-06 16:20:36.449 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 27.3912ms
+2025-11-06 16:20:36.450 +04:00 [INF] Executing endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:20:36.459 +04:00 [INF] Route matched with {action = "GetProfile", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[WanderBuddy.Backend.DTOs.AgentProfileDto]] GetProfile() on controller WanderBuddy.Backend.Controllers.AuthController (WanderBuddy.Backend).
+2025-11-06 16:20:36.464 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__agentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AgentName], [a].[Bio], [a].[CompanyName], [a].[CreatedAt], [a].[Email], [a].[IsActive], [a].[IsEmailVerified], [a].[LastLoginAt], [a].[Location], [a].[PasswordHash], [a].[Phone], [a].[ProfileImageUrl], [a].[UpdatedAt]
+FROM [Agents] AS [a]
+WHERE [a].[Id] = @__agentId_0 AND [a].[IsActive] = CAST(1 AS bit)
+2025-11-06 16:20:36.467 +04:00 [INF] Executing OkObjectResult, writing value of type 'WanderBuddy.Backend.DTOs.AgentProfileDto'.
+2025-11-06 16:20:36.469 +04:00 [INF] Executed action WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend) in 6.6965ms
+2025-11-06 16:20:36.470 +04:00 [INF] Executed endpoint 'WanderBuddy.Backend.Controllers.AuthController.GetProfile (WanderBuddy.Backend)'
+2025-11-06 16:20:36.472 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/auth/profile - 200 null application/json; charset=utf-8 28.2063ms

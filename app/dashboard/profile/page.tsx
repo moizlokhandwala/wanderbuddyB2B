@@ -28,9 +28,18 @@ export default function ProfilePage() {
   };
 
   return (
-    <div>
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">My Profile</h1>
-      <div className="bg-white rounded-lg shadow-md p-8">
+    <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 flex-shrink-0">
+        <div className="max-w-4xl mx-auto px-6 py-6">
+          <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
+        </div>
+      </div>
+
+      {/* Main content area */}
+      <div className="flex-1 overflow-y-auto min-h-0">
+        <div className="max-w-4xl mx-auto px-6 py-8">
+          <div className="bg-white rounded-lg shadow-md p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="flex items-center space-x-6">
             <img src={user.avatarUrl} alt="User Avatar" className="h-24 w-24 rounded-full" />
@@ -75,6 +84,8 @@ export default function ProfilePage() {
             </button>
           </div>
         </form>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import React, { useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Bot from 'lucide-react/dist/esm/icons/bot';
 import MessageItem from './MessageItem'
+import ItineraryMessage from './ItineraryMessage'
 import { useChatContext } from '../../contexts/ChatContext'
 import { Message } from '../../types'
 
@@ -56,20 +57,24 @@ const MessageList = ({
   }, [messages])
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 space-y-6">
+    <div className="h-full overflow-y-auto p-6 space-y-6">
       {filteredMessages.map((message) => (
-        <MessageItem
-          key={message.id}
-          message={message}
-          onReaction={handleReaction}
-          onEdit={editMessage}
-          onDelete={deleteMessage}
-          editingMessageId={editingMessageId}
-          editingText={editingText}
-          setEditingText={setEditingText}
-          onStartEdit={onStartEdit}
-          onCancelEdit={onCancelEdit}
-        />
+        message.hasItinerary ? (
+          <ItineraryMessage key={message.id} message={message} />
+        ) : (
+          <MessageItem
+            key={message.id}
+            message={message}
+            onReaction={handleReaction}
+            onEdit={editMessage}
+            onDelete={deleteMessage}
+            editingMessageId={editingMessageId}
+            editingText={editingText}
+            setEditingText={setEditingText}
+            onStartEdit={onStartEdit}
+            onCancelEdit={onCancelEdit}
+          />
+        )
       ))}
 
       {/* Typing indicator */}

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAgent } from '@/contexts/AgentContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { motion } from 'framer-motion';
 import { 
   Plus, 
@@ -19,15 +19,17 @@ import {
   Map,
   Clock,
   Award,
-  Target
+  Target,
+  Plane
 } from 'lucide-react';
 
 export default function AgentDashboard() {
-  const { user, isAuthenticated, isLoading } = useAgent();
+  const { agent, isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
+      console.log('Not authenticated, redirecting to home');
       router.push('/');
     }
   }, [isAuthenticated, isLoading, router]);
@@ -40,11 +42,15 @@ export default function AgentDashboard() {
     );
   }
 
-  if (!isAuthenticated || !user) {
-    return null;
+  if (!isAuthenticated || !agent) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div>Redirecting to login...</div>
+      </div>
+    );
   }
 
-  const agentProfile = user.profile as any; // AgentProfile type
+  const agentProfile = agent; // This is already defined above
 
   // Navigation handlers
   const handleNewItinerary = () => {
@@ -64,71 +70,16 @@ export default function AgentDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
-                  <Building className="h-6 w-6 text-primary-600" />
-                </div>
-                <div>
-                  <h1 className="text-xl font-semibold text-gray-900">
-                    {agentProfile.agencyName}
-                  </h1>
-                  <p className="text-sm text-gray-600">Agent Dashboard</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              <button className="p-2 text-gray-400 hover:text-gray-600 relative">
-                <Bell className="h-6 w-6" />
-                <span className="absolute -top-1 -right-1 h-4 w-4 bg-red-500 rounded-full text-white text-xs flex items-center justify-center">
-                  3
-                </span>
-              </button>
-              <div className="flex items-center space-x-3">
-                <img
-                  src={user.avatarUrl || "https://ui-avatars.com/api/?name=" + encodeURIComponent(agentProfile.agentName)}
-                  alt={agentProfile.agentName}
-                  className="w-8 h-8 rounded-full"
-                />
-                <div className="text-right">
-                  <p className="text-sm font-medium text-gray-900">{agentProfile.agentName}</p>
-                  <p className="text-xs text-gray-500">Travel Agent</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
-        {/* Welcome Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome back, {agentProfile.agentName}! 👋
-          </h2>
-          <p className="text-gray-600">
-            Here's what's happening with your travel business today.
-          </p>
-        </motion.div>
-
-        {/* Stats Overview */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
-        >
+    <div className="h-full flex flex-col bg-gray-50 overflow-hidden">
+      <main className="flex-1 overflow-y-auto min-h-0">
+        <div className="max-w-7xl mx-auto px-6 py-6">
+          {/* Stats Overview */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+          >
           <div className="bg-white rounded-xl p-6 shadow-sm border">
             <div className="flex items-center justify-between mb-4">
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -368,7 +319,8 @@ export default function AgentDashboard() {
             </div>
           </div>
         </motion.div>
-      </main>
-    </div>
+      </div>
+    </main>
+  </div>
   );
 }

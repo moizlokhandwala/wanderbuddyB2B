@@ -2,13 +2,14 @@
 
 import React, { createContext, useContext, ReactNode, useMemo } from 'react'
 import { useChat } from '../hooks/useChat'
-import { Message, DayItinerary, TravelPlan } from '../types'
+import { Message, DayItinerary, TravelPlan, Customer } from '../types'
 
 interface ChatContextType {
   // State
   messages: Message[]
   dayItineraries: DayItinerary[]
   currentTravelPlan: TravelPlan | null
+  selectedCustomer: Customer | null
   isTyping: boolean
   isSending: boolean
   isInitialized: boolean
@@ -22,6 +23,9 @@ interface ChatContextType {
   addReaction: (messageId: string, reaction: string) => void
   removeReaction: (messageId: string, reaction: string) => void
   clearMessages: () => void
+  
+  // Customer actions
+  setSelectedCustomer: (customer: Customer | null) => void
   
   // Itinerary actions
   updateDayItineraries: (itineraries: DayItinerary[]) => void
@@ -48,6 +52,7 @@ export function ChatProvider({ children, isUserLoggedIn = false, initialData }: 
     chatHook.messages,
     chatHook.dayItineraries,
     chatHook.currentTravelPlan,
+    chatHook.selectedCustomer,
     chatHook.isTyping,
     chatHook.isSending,
     chatHook.isInitialized,

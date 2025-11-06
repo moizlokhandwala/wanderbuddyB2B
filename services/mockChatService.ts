@@ -14,7 +14,6 @@ export class MockChatService {
       await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000))
       
       const session = this.getOrCreateSession(sessionId)
-      const aiMessage = this.createAIMessage(text, session)
       
       // Check if we should generate an itinerary
       let travelPlan: TravelPlan | undefined
@@ -30,6 +29,8 @@ export class MockChatService {
         console.log('🗺️ Generated travel plan:', travelPlan)
         session.travelPlan = travelPlan
       }
+      
+      const aiMessage = this.createAIMessage(text, session, shouldGenerate)
       
       // Add message to session
       session.messages.push(aiMessage)
@@ -55,12 +56,27 @@ export class MockChatService {
     if (!this.sessions.has(sessionId)) {
       const session: ChatSession = {
         id: sessionId,
-        messages: [{
-          id: 'welcome-1',
-          text: "Hello! I'm your AI travel companion. Tell me about your dream destination and I'll create a personalized itinerary for you!",
-          sender: 'ai',
-          timestamp: new Date()
-        }],
+        messages: [
+          {
+            id: 'welcome-1',
+            text: "Hello! I'm your AI travel companion. Tell me about your dream destination and I'll create a personalized itinerary for you!",
+            sender: 'ai',
+            timestamp: new Date()
+          },
+          {
+            id: 'user-demo',
+            text: "Can you create a 3-day corporate retreat itinerary for Miami Beach?",
+            sender: 'user',
+            timestamp: new Date(Date.now() + 1000)
+          },
+          {
+            id: 'ai-itinerary-demo',
+            text: "I've created a comprehensive 3-day Miami corporate retreat itinerary for your team. The plan includes luxury accommodations, team building activities, and networking opportunities, all carefully curated for a professional group experience.",
+            sender: 'ai',
+            timestamp: new Date(Date.now() + 2000),
+            hasItinerary: true
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       }
@@ -70,7 +86,7 @@ export class MockChatService {
   }
 
   // Create AI message based on user input
-  private createAIMessage(userText: string, session: ChatSession): Message {
+  private createAIMessage(userText: string, session: ChatSession, hasItinerary: boolean = false): Message {
     const responses = this.getContextualResponses(userText, session)
     const randomResponse = responses[Math.floor(Math.random() * responses.length)]
     
@@ -78,7 +94,8 @@ export class MockChatService {
       id: `ai-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       text: randomResponse,
       sender: 'ai',
-      timestamp: new Date()
+      timestamp: new Date(),
+      hasItinerary
     }
   }
 

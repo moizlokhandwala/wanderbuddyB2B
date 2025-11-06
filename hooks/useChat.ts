@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { Message, DayItinerary, TravelPlan } from '../types'
+import { Message, DayItinerary, TravelPlan, Customer } from '../types'
 import { mockChatService } from '../services/mockChatService'
 
 interface UseChatOptions {
@@ -17,6 +17,7 @@ interface UseChatReturn {
   messages: Message[]
   dayItineraries: DayItinerary[]
   currentTravelPlan: TravelPlan | null
+  selectedCustomer: Customer | null
   isTyping: boolean
   isSending: boolean
   isInitialized: boolean
@@ -30,6 +31,9 @@ interface UseChatReturn {
   addReaction: (messageId: string, reaction: string) => void
   removeReaction: (messageId: string, reaction: string) => void
   clearMessages: () => void
+  
+  // Customer actions
+  setSelectedCustomer: (customer: Customer | null) => void
   
   // Itinerary actions
   updateDayItineraries: (itineraries: DayItinerary[]) => void
@@ -46,6 +50,7 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
   const [messages, setMessages] = useState<Message[]>(initialData?.messages || []);
   const [dayItineraries, setDayItineraries] = useState<DayItinerary[]>(initialData?.itinerary || []);
   const [currentTravelPlan, setCurrentTravelPlan] = useState<TravelPlan | null>(null)
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null)
   const [isTyping, setIsTyping] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [isInitialized, setIsInitialized] = useState(false)
@@ -282,7 +287,18 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
   // Get contextual suggestions
   const getContextualSuggestions = useCallback((): string[] => {
     if (messages.length === 0) {
-      // Initial agent-focused suggestions
+      // Initial suggestions based on whether customer is selected
+      if (selectedCustomer) {
+        const prefs = selectedCustomer.preferences.join(', ').toLowerCase()
+        return [
+          `Plan a ${prefs} trip for ${selectedCustomer.name}`,
+          `Create a weekend getaway for ${selectedCustomer.name}`,
+          `Design a ${selectedCustomer.preferences[0]?.toLowerCase()} vacation`,
+          'What does this customer usually like?'
+        ]
+      }
+      
+      // General agent-focused suggestions
       return [
         'Plan a 7-day honeymoon in Santorini for $8000',
         'Create a business trip to Tokyo for 3 days',
@@ -294,13 +310,18 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
     const lastMessage = messages[messages.length - 1]
     if (lastMessage.sender === 'user') return []
     
-    // Generate suggestions based on last AI message
+    // Generate suggestions based on last AI message and customer context
     if (lastMessage.text.toLowerCase().includes('itinerary')) {
+      const customerSuggestions = selectedCustomer ? [
+        `Adjust for ${selectedCustomer.name}'s preferences`,
+        'Check if this fits their budget'
+      ] : []
+      
       return [
         'Add another day to the trip',
         'Change to mid-range hotels',
         'Include more cultural activities',
-        'Adjust the budget'
+        ...customerSuggestions
       ]
     }
     
@@ -319,13 +340,14 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
       'Export for client review',
       'Add to my agency catalog'
     ]
-  }, [messages])
+  }, [messages, selectedCustomer])
 
   return {
     // State
     messages,
     dayItineraries,
     currentTravelPlan,
+    selectedCustomer,
     isTyping,
     isSending,
     isInitialized,
@@ -339,6 +361,9 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
     addReaction,
     removeReaction,
     clearMessages,
+    
+    // Customer actions
+    setSelectedCustomer,
     
     // Itinerary actions
     updateDayItineraries,
